@@ -69,7 +69,7 @@ Each VMs are as follows.
 | VM | SW & Role | IP address | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
 | --- | --- | --- | --- | --- | --- | --- |
 | VM-UP | UPG-VPP U-Plane | 192.168.0.151/24 | Ubuntu 24.04 | 2 | 8GB | 20GB |
-| VM-DN | Data Network Gateway  | 192.168.0.152/24 | Ubuntu 24.04 | 1 | 1GB | 10GB |
+| VM-DN | Data Network Gateway  | 192.168.0.152/24 | Ubuntu 26.04 | 1 | 1GB | 10GB |
 
 The network interfaces of each VM are as follows.
 **Note. Do not enable(up) any devices that will be under the control of DPDK.
@@ -792,14 +792,19 @@ vpp#
 
 ## Setup Data Network Gateway on VM-DN
 
-First, uncomment the next line in the `/etc/sysctl.conf` file and reflect it in the OS.
+First, enable IPv4/IPv6 forwarding.
+Create `99-ip-forward.conf` file in `/etc/sysctl.d` directory as follows.
 ```
+# cat << 'EOF' > /etc/sysctl.d/99-ip-forward.conf
 net.ipv4.ip_forward=1
+net.ipv6.conf.all.forwarding=1
+EOF
 ```
+Next, apply the changes.
 ```
-# sysctl -p
+# sysctl -p /etc/sysctl.d/99-ip-forward.conf
 ```
-Next, configure NAPT and routing to N6 IP address of UPG-VPP.
+Then, configure NAPT and routing to N6 IP address of UPG-VPP.
 ```
 # iptables -t nat -A POSTROUTING -s <DN> -j MASQUERADE
 # ip route add <DN> via 192.168.16.151 dev ens20
@@ -871,6 +876,7 @@ I would like to thank the excellent developers and all the contributors of UPG-V
 
 ## Changelog (summary)
 
+- [2026.12.25] Added IPv4/IPv6 forwarding configuration for Ubuntu 26.04.
 - [2026.03.01] Changed the UPG-VPP OS from Ubuntu 22.04 to 24.04.
 - [2025.12.20] Added a note about the QFI patch by @mitmitmitm.
 - [2025.05.25] Deleted the description of the build procedure for [oai-cn5g-upf-vpp](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp), and changed to UPG-VPP only.
