@@ -876,7 +876,7 @@ I would like to thank the excellent developers and all the contributors of UPG-V
 
 ## Changelog (summary)
 
-- [2026.12.25] Added IPv4/IPv6 forwarding configuration for Ubuntu 26.04.
+- [2026.12.25] Added IPv4/IPv6 forwarding configuration in `/etc/sysctl.d` directory.
 - [2026.03.01] Changed the UPG-VPP OS from Ubuntu 22.04 to 24.04.
 - [2025.12.20] Added a note about the QFI patch by @mitmitmitm.
 - [2025.05.25] Deleted the description of the build procedure for [oai-cn5g-upf-vpp](https://gitlab.eurecom.fr/oai/cn5g/oai-cn5g-upf-vpp), and changed to UPG-VPP only.
